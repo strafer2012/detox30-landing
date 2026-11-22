@@ -370,32 +370,42 @@
                         <p class="text-xs text-slate-500 mt-2">Number of free days before payment is required</p>
                     </div>
 
-                    <!-- Price -->
+                    <!-- PROMO PRICE (first / lower price) -->
                     <div class="bg-slate-950 border border-slate-700 rounded-2xl p-5">
-                        <label class="block text-sm font-medium mb-2">Price in Telegram Stars</label>
+                        <label class="block text-sm font-medium mb-2">🎁 Promo price (льготная цена), Stars</label>
                         <div class="flex items-center gap-x-4">
-                            <input id="stars_price" type="number" min="1"
-                                   class="form-input w-28 bg-slate-900 border border-slate-600 rounded-2xl px-4 py-3 text-center text-2xl font-semibold">
-                            <div class="text-sm text-slate-400">⭐</div>
-                        </div>
-                        <p class="text-xs text-slate-500 mt-2">Amount users pay after the free period</p>
-                    </div>
-
-                    <!-- Discounted Price (late-stage win-back) -->
-                    <div class="bg-slate-950 border border-slate-700 rounded-2xl p-5">
-                        <label class="block text-sm font-medium mb-2">Discounted Price (Stars)</label>
-                        <div class="flex items-center gap-x-4">
-                            <input id="discounted_stars_price" type="number" min="0"
+                            <input id="promo_stars_price" type="number" min="1"
                                    class="form-input w-28 bg-slate-900 border border-slate-600 rounded-2xl px-4 py-3 text-center text-2xl font-semibold">
                             <div class="text-sm text-slate-400">⭐</div>
                         </div>
                         <p class="text-xs text-slate-500 mt-2">
-                            Automatically offered — invoice AND the "Payment Reminder — Late Stage"
-                            message both switch to this price — once someone has gone 3+ days
-                            unpaid. Leave at 0 (or ≥ the regular price above) to disable the discount
-                            entirely.
+                            The LOW price. Shown first: after the free period and for the first 3 paid days
+                            (days 1, 2 and 3 of non-payment). Variable in messages: <span class="font-mono text-amber-400">{promo_price}</span>.
                         </p>
                     </div>
+
+                    <!-- BASE PRICE (second / higher price) -->
+                    <div class="bg-slate-950 border border-slate-700 rounded-2xl p-5">
+                        <label class="block text-sm font-medium mb-2">💎 Base price (базовая цена), Stars</label>
+                        <div class="flex items-center gap-x-4">
+                            <input id="base_stars_price" type="number" min="0"
+                                   class="form-input w-28 bg-slate-900 border border-slate-600 rounded-2xl px-4 py-3 text-center text-2xl font-semibold">
+                            <div class="text-sm text-slate-400">⭐</div>
+                        </div>
+                        <p class="text-xs text-slate-500 mt-2">
+                            The HIGHER price that takes over when the promo ends: from the 4th paid day
+                            (after 3 unpaid days). The invoice, the "Late Stage" message and {price}
+                            all switch at the same moment. Variable in messages:
+                            <span class="font-mono text-amber-400">{base_price}</span>.
+                            Leave at 0 (or equal to the promo price) to keep ONE price for everyone:
+                            then there is no "last chance" warning either.
+                        </p>
+                        <p class="text-xs text-slate-500 mt-2">
+                            Timeline: free days → paid day 1, 2, 3 = promo price (day 3 sends the
+                            "Final Warning") → paid day 4+ = base price.
+                        </p>
+                    </div>
+                </div>
                 </div>
             </div>
 
@@ -8574,8 +8584,8 @@
                     <input id="payment_invoice_special_price_line" type="text"
                            class="form-input w-full bg-slate-950 border border-slate-700 rounded-2xl px-4 py-3 text-sm">
                     <div class="mt-2 text-xs text-slate-500">
-                        Appended to the invoice description when a late-payment discount applies.
-                        Variables: <span class="font-mono text-amber-400">{price_stars}</span>, <span class="font-mono text-amber-400">{regular_price}</span>
+                        Appended to the invoice description only while the promo price is active (promo price is lower than base price). Not shown once the base price applies, or when there is a single price.
+                        Variables: <span class="font-mono text-amber-400">{price_stars}</span> (current price), <span class="font-mono text-amber-400">{promo_price}</span>, <span class="font-mono text-amber-400">{base_price}</span>, <span class="font-mono text-amber-400">{regular_price}</span> <span class="text-slate-600">(old name = {base_price})</span>
                     </div>
                 </div>
 
@@ -8634,7 +8644,7 @@
                 <!-- Payment Day Message — Mid Stage (days 1-2 unpaid) -->
                 <div>
                     <div class="flex items-center justify-between mb-3">
-                        <label class="block text-sm font-medium">Payment Reminder — Mid Stage (days 1-2 unpaid)</label>
+                        <label class="block text-sm font-medium">Payment Reminder — Day 2 (promo price, 1 day unpaid)</label>
                         <button data-reset-key="payment_day_message_mid"
                                 class="text-xs px-3 py-1 bg-slate-800 hover:bg-slate-700 border border-slate-600 rounded-xl text-amber-400 hover:text-amber-300 transition-colors">
                             Reset to Default
@@ -8643,19 +8653,46 @@
                     <textarea id="payment_day_message_mid" rows="4"
                               class="form-input textarea w-full bg-slate-950 border border-slate-700 rounded-2xl px-4 py-3 text-sm font-light leading-relaxed"></textarea>
                     <div class="mt-2 text-xs text-slate-500">
-                        Sent instead of the message above once someone has been unpaid for 1-2 days.
+                        Sent on the 2nd paid day (1 day unpaid), promo price still active. Also sent on day 3 when there is only ONE price (nothing to warn about).
                         Variables: <span class="font-mono text-amber-400">{marathon_name}</span>,
                         <span class="font-mono text-amber-400">{free_days_count}</span>,
                         <span class="font-mono text-amber-400">{price}</span>,
+                        <span class="font-mono text-amber-400">{promo_price}</span>,
+                        <span class="font-mono text-amber-400">{base_price}</span>,
                         <span class="font-mono text-amber-400">{completed_count}</span>
                         <span class="text-slate-600">(real, live count of people who've actually finished the program — social proof, no code change needed)</span>
+                    </div>
+                </div>
+
+                <!-- Payment Day Message — FINAL WARNING (3rd paid day, last promo day) -->
+                <div>
+                    <div class="flex items-center justify-between mb-3">
+                        <label class="block text-sm font-medium">⚠️ Payment Reminder — Final Warning (day 3, last day of promo price)</label>
+                        <button data-reset-key="payment_day_message_final"
+                                class="text-xs px-3 py-1 bg-slate-800 hover:bg-slate-700 border border-slate-600 rounded-xl text-amber-400 hover:text-amber-300 transition-colors">
+                            Reset to Default
+                        </button>
+                    </div>
+                    <textarea id="payment_day_message_final" rows="4"
+                              class="form-input textarea w-full bg-slate-950 border border-slate-700 rounded-2xl px-4 py-3 text-sm font-light leading-relaxed"></textarea>
+                    <div class="mt-2 text-xs text-slate-500">
+                        Sent on the 3rd paid day (2 days unpaid) ONLY if the base price is higher than the promo price:
+                        "today is the last chance to pay the promo price, tomorrow the price changes".
+                        Do not type amounts by hand: use {promo_price} and {base_price}.
+                        Variables: <span class="font-mono text-amber-400">{marathon_name}</span>,
+                        <span class="font-mono text-amber-400">{free_days_count}</span>,
+                        <span class="font-mono text-amber-400">{price}</span>,
+                        <span class="font-mono text-amber-400">{promo_price}</span>,
+                        <span class="font-mono text-amber-400">{base_price}</span>,
+                        <span class="font-mono text-amber-400">{savings}</span>,
+                        <span class="font-mono text-amber-400">{completed_count}</span>
                     </div>
                 </div>
 
                 <!-- Payment Day Message — Late Stage (day 3+ unpaid) -->
                 <div>
                     <div class="flex items-center justify-between mb-3">
-                        <label class="block text-sm font-medium">Payment Reminder — Late Stage (day 3+ unpaid)</label>
+                        <label class="block text-sm font-medium">Payment Reminder — Late Stage (day 4+, base price)</label>
                         <button data-reset-key="payment_day_message_late"
                                 class="text-xs px-3 py-1 bg-slate-800 hover:bg-slate-700 border border-slate-600 rounded-xl text-amber-400 hover:text-amber-300 transition-colors">
                             Reset to Default
@@ -8664,14 +8701,13 @@
                     <textarea id="payment_day_message_late" rows="4"
                               class="form-input textarea w-full bg-slate-950 border border-slate-700 rounded-2xl px-4 py-3 text-sm font-light leading-relaxed"></textarea>
                     <div class="mt-2 text-xs text-slate-500">
-                        Sent instead of the messages above once someone has been unpaid for 3+ days.
-                        {price} automatically switches to the discounted price below once this
-                        stage kicks in (if set).
+                        Sent from the 4th paid day onward (3+ days unpaid). {price} is already the BASE price here.
+                        Do not type the amount by hand - use {price} or {base_price}.
                         Variables: <span class="font-mono text-amber-400">{marathon_name}</span>,
                         <span class="font-mono text-amber-400">{free_days_count}</span>,
                         <span class="font-mono text-amber-400">{price}</span>,
-                        <span class="font-mono text-amber-400">{regular_price}</span>,
-                        <span class="font-mono text-amber-400">{savings}</span>,
+                        <span class="font-mono text-amber-400">{promo_price}</span>,
+                        <span class="font-mono text-amber-400">{base_price}</span>,
                         <span class="font-mono text-amber-400">{completed_count}</span>
                     </div>
                 </div>
@@ -9186,7 +9222,12 @@
         function applyBotContentToField(key) {
             const el = document.getElementById(key);
             if (!el) return;
-            const rec = botContentMap.get(key);
+            let rec = botContentMap.get(key);
+            // Old installs only have the legacy keys: show their values in the new fields.
+            const LEGACY_PRICE_KEYS = { promo_stars_price: 'stars_price', base_stars_price: 'discounted_stars_price' };
+            if ((!rec || rec.text === undefined || rec.text === null || rec.text === '') && LEGACY_PRICE_KEYS[key]) {
+                rec = botContentMap.get(LEGACY_PRICE_KEYS[key]);
+            }
             if (rec && rec.text !== undefined && rec.text !== null && rec.text !== '') {
                 el.value = rec.text;
             } else if (key in DEFAULT_TEMPLATES) {
@@ -10655,9 +10696,10 @@ const messageTypeLabels = {
     morning: "Morning Task",
     education: "Educational Content",
     evening: "Evening Report",
-    payment_day_message: "Payment Day Reminder",
-    payment_day_message_mid: "Payment Reminder — Mid Stage",
-    payment_day_message_late: "Payment Reminder — Late Stage",
+    payment_day_message: "Payment Reminder — Day 1 (promo price)",
+    payment_day_message_mid: "Payment Reminder — Day 2 (promo price)",
+    payment_day_message_final: "Payment Reminder — Day 3 FINAL WARNING",
+    payment_day_message_late: "Payment Reminder — Day 4+ (base price)",
     payment_offer: "Last Free Day Offer",
     winback_message: "Win-back (Silent Users)",
     bonus_warning: "Bonus Warning",
@@ -10673,6 +10715,7 @@ const defaultHours = {
     evening: 20,
     payment_day_message: 17,      // editable in the panel
     payment_day_message_mid: 17,
+    payment_day_message_final: 17,
     payment_day_message_late: 17,
     payment_offer: 22,
     winback_message: 19,
@@ -10697,7 +10740,7 @@ function getDefaultHour(type) {
 
 // Checks whether a message type is a payment-related one
 function isPaymentMessageType(type) {
-    return ['payment_day_message', 'payment_day_message_mid', 'payment_day_message_late', 'payment_offer'].includes(type);
+    return ['payment_day_message', 'payment_day_message_mid', 'payment_day_message_final', 'payment_day_message_late', 'payment_offer'].includes(type);
 }
         
 
@@ -10712,8 +10755,8 @@ function loadGeneralAndBusinessSettings() {
         'admin_timezone_offset',
         'default_user_timezone',
         'free_days_count',
-        'stars_price',
-        'discounted_stars_price',
+        'promo_stars_price',
+        'base_stars_price',
         'leaderboard_size',
         'community_link',
         'community_title'
@@ -10853,6 +10896,7 @@ function loadAllOtherBotContent() {
         'payment_thank_you',
         'payment_day_message',
         'payment_day_message_mid',
+        'payment_day_message_final',
         'payment_day_message_late',
         'payment_catchup_delay_minutes',
 
@@ -10993,6 +11037,7 @@ const PAYMENT_MESSAGES_FIELDS = [
     'payment_thank_you',
     'payment_day_message',
     'payment_day_message_mid',
+    'payment_day_message_final',
     'payment_day_message_late',
     'winback_message',
     'menu_inline_winback_continue',
@@ -11197,12 +11242,13 @@ async function loadBuddyMessages() {
                 deliveryScheduleRecords = records;
 
                 // === AUTO-CREATE any missing payment_offer, payment_day_message and db_backup records ===
-                const autoCreateTypes = ['payment_offer', 'payment_day_message', 'payment_day_message_mid', 'payment_day_message_late', 'winback_message', 'db_backup'];
+                const autoCreateTypes = ['payment_offer', 'payment_day_message', 'payment_day_message_mid', 'payment_day_message_final', 'payment_day_message_late', 'winback_message', 'db_backup'];
                 const defaults = {
                     'payment_offer':      { hour: 22, minute: 0, enabled: true, description: 'Sent once, on the LAST FREE DAY only' },
-                    'payment_day_message': { hour: 17, minute: 0, enabled: true, description: 'Sent on the FIRST paid day (0 days unpaid)' },
-                    'payment_day_message_mid': { hour: 17, minute: 0, enabled: true, description: 'Sent on days 1-2 of non-payment' },
-                    'payment_day_message_late': { hour: 17, minute: 0, enabled: true, description: 'Sent from day 3+ of non-payment onward' },
+                    'payment_day_message': { hour: 17, minute: 0, enabled: true, description: 'Day 1: first paid day (0 days unpaid), promo price' },
+                    'payment_day_message_mid': { hour: 17, minute: 0, enabled: true, description: 'Day 2: 1 day unpaid, promo price' },
+                    'payment_day_message_final': { hour: 17, minute: 0, enabled: true, description: 'Day 3: LAST promo day, warns the price changes tomorrow' },
+                    'payment_day_message_late': { hour: 17, minute: 0, enabled: true, description: 'Day 4+: base price applies (3+ days unpaid)' },
                     'winback_message':    { hour: 19, minute: 0, enabled: true, description: 'Sent once per silence streak, from day 3+ of zero confirmations' },
                     'db_backup':          { hour: 4, minute: 0, enabled: true, description: '' }
                 };
@@ -11248,9 +11294,10 @@ function getFriendlyMessageType(type) {
         'welcome': 'Welcome Message (/start)',
         'rules': 'Rules Message (after registration)',
         'registration_completed': 'Registration Completed',
-        'payment_day_message': 'Payment Day Message',
-        'payment_day_message_mid': 'Payment Reminder — Mid Stage',
-        'payment_day_message_late': 'Payment Reminder — Late Stage',
+        'payment_day_message': 'Payment Reminder — Day 1 (promo)',
+        'payment_day_message_mid': 'Payment Reminder — Day 2 (promo)',
+        'payment_day_message_final': 'Payment Reminder — Day 3 FINAL WARNING',
+        'payment_day_message_late': 'Payment Reminder — Day 4+ (base price)',
         'payment_offer': 'Payment Offer',
         'payment_thank_you': 'Payment Thank You',
         'winback_message': 'Win-back (Silent Users)',
@@ -11289,7 +11336,7 @@ function renderDeliverySchedule(records) {
         { 
             title: "Payment & Access Control", 
             subtitle: "Payment day reminder and offer message timing", 
-            types: ['payment_offer', 'payment_day_message', 'payment_day_message_mid', 'payment_day_message_late'], 
+            types: ['payment_offer', 'payment_day_message', 'payment_day_message_mid', 'payment_day_message_final', 'payment_day_message_late'], 
             color: 'rose' 
         },
         { 
@@ -11323,7 +11370,8 @@ function renderDeliverySchedule(records) {
             'payment_offer': 10,
             'payment_day_message': 20,
             'payment_day_message_mid': 21,
-            'payment_day_message_late': 22,
+            'payment_day_message_final': 22,
+            'payment_day_message_late': 23,
 
             // Retention
             'winback_message': 10
@@ -11850,13 +11898,14 @@ async function saveAllSettings() {
         { key: 'bot_username',         type: 'text',   value: document.getElementById('bot_username').value || 'YourBot' },
         { key: 'community_link',       type: 'text',   value: document.getElementById('community_link').value || '' },
         { key: 'community_title',      type: 'text',   value: document.getElementById('community_title').value || 'CLOSED GROUP' },
-        { key: 'stars_price',          type: 'number', value: parseInt(document.getElementById('stars_price').value) || 690 },
-        { key: 'discounted_stars_price', type: 'number', value: parseInt(document.getElementById('discounted_stars_price').value) || 0 },
+        { key: 'promo_stars_price',    type: 'number', value: parseInt(document.getElementById('promo_stars_price').value) || 690 },
+        { key: 'base_stars_price',     type: 'number', value: parseInt(document.getElementById('base_stars_price').value) || 0 },
         { key: 'admin_timezone_offset',type: 'number', value: parseInt(document.getElementById('admin_timezone_offset').value) || 7 },
 
         // Payment messages (only the ones actually still in use)
         { key: 'payment_day_message',  type: 'text', value: document.getElementById('payment_day_message')?.value || '' },
         { key: 'payment_day_message_mid',  type: 'text', value: document.getElementById('payment_day_message_mid')?.value || '' },
+        { key: 'payment_day_message_final',  type: 'text', value: document.getElementById('payment_day_message_final')?.value || '' },
         { key: 'payment_day_message_late',  type: 'text', value: document.getElementById('payment_day_message_late')?.value || '' },
         { key: 'payment_offer',        type: 'text', value: document.getElementById('payment_offer')?.value || '' },
         { key: 'payment_thank_you',    type: 'text', value: document.getElementById('payment_thank_you')?.value || '' },
@@ -11967,7 +12016,7 @@ function setImportControlsEnabled(enabled) {
 }
 
 const VALID_MESSAGE_TYPES = new Set([
-    'morning', 'education', 'evening', 'payment_day_message', 'payment_day_message_mid', 'payment_day_message_late', 'payment_offer', 'winback_message',
+    'morning', 'education', 'evening', 'payment_day_message', 'payment_day_message_mid', 'payment_day_message_final', 'payment_day_message_late', 'payment_offer', 'winback_message',
     'bonus_warning', 'admin_report', 'db_backup', 'day_transition', 'referral_day3_bonus'
 ]);
 
@@ -12164,8 +12213,8 @@ const BOT_CONTENT_FIELDS = [
     { key: 'admin_timezone_offset', section: 'General Settings' },
     { key: 'default_user_timezone', section: 'General Settings' },
     { key: 'free_days_count', section: 'General Settings' },
-    { key: 'stars_price', section: 'General Settings' },
-    { key: 'discounted_stars_price', section: 'General Settings' },
+    { key: 'promo_stars_price', section: 'General Settings' },
+    { key: 'base_stars_price', section: 'General Settings' },
     { key: 'leaderboard_size', section: 'General Settings' },
 
     { key: 'welcome', section: 'Onboarding Flow' },
@@ -12188,6 +12237,7 @@ const BOT_CONTENT_FIELDS = [
     { key: 'payment_thank_you', section: 'Payment Messages' },
     { key: 'payment_day_message', section: 'Payment Messages' },
     { key: 'payment_day_message_mid', section: 'Payment Messages' },
+    { key: 'payment_day_message_final', section: 'Payment Messages' },
     { key: 'payment_day_message_late', section: 'Payment Messages' },
     { key: 'payment_catchup_delay_minutes', section: 'Payment Messages' },
 
@@ -12957,7 +13007,7 @@ async function exportEverythingJSON() {
 function downloadEverythingTemplateJSON() {
     const numericDefaults = {
         admin_timezone_offset: '7', default_user_timezone: '7', free_days_count: '7',
-        stars_price: '690', discounted_stars_price: '0', leaderboard_size: '30',
+        promo_stars_price: '690', base_stars_price: '0', leaderboard_size: '30',
         exam_time_limit_minutes: '30', course_length_days: '30', exam_invite_hour: '10',
         exam_invite_minute: '0', exam_passing_score_percent: '80', exam_max_attempts: '3',
         exam_cooldown_hours: '24', exam_questions_to_show: '10'
@@ -13314,7 +13364,7 @@ Result: {status_line}`,
 
     // --- Payment ---
     payment_invoice_title: '{marathon_name} — Full Access',
-    payment_invoice_special_price_line: '🏷 Special price: {price_stars} ⭐ (regular price {regular_price} ⭐)',
+    payment_invoice_special_price_line: '🏷 Promo price: {price_stars} ⭐ (then {base_price} ⭐)',
     payment_offer: `💎 Today is the last free day of {marathon_name}.\n\n` +
         `To unlock the full program (Days {free_days_count}-30) and continue your journey, please complete your payment:\n\n` +
         `💳 Pay {price} ⭐\n\n` +
@@ -13329,6 +13379,9 @@ Result: {status_line}`,
     payment_day_message_mid: `⭐ You've missed a few days of {marathon_name} already.\n\n` +
         `Don't let your progress and streak go to waste.\n\n` +
         `💳 Pay {price} ⭐ to pick up right where you left off.`,
+    payment_day_message_final: `⚠️ Last day of the promo price for {marathon_name}.\n\n` +
+        `Today you can still pay {promo_price} ⭐. Tomorrow the price becomes {base_price} ⭐.\n\n` +
+        `💳 Pay {price} ⭐ now`,
     payment_day_message_late: `⭐ This is a reminder that your access to {marathon_name} is still pending payment.\n\n` +
         `Complete the payment now to unlock the rest of the program before you fall further behind.\n\n` +
         `💳 Pay {price} ⭐`,
@@ -14302,8 +14355,8 @@ async function saveGeneralSettings(button) {
         { key: 'admin_timezone_offset',value: parseInt(document.getElementById('admin_timezone_offset')?.value) || 7 },
         { key: 'default_user_timezone',value: parseFloat(document.getElementById('default_user_timezone')?.value) || 7 },
         { key: 'free_days_count',      value: parseInt(document.getElementById('free_days_count')?.value) || 7 },
-        { key: 'stars_price',          value: parseInt(document.getElementById('stars_price')?.value) || 690 },
-        { key: 'discounted_stars_price', value: parseInt(document.getElementById('discounted_stars_price')?.value) || 0 },
+        { key: 'promo_stars_price',    value: parseInt(document.getElementById('promo_stars_price')?.value) || 690 },
+        { key: 'base_stars_price',     value: parseInt(document.getElementById('base_stars_price')?.value) || 0 },
         { key: 'leaderboard_size',     value: parseInt(document.getElementById('leaderboard_size')?.value) || 30 },
         { key: 'community_link',       value: document.getElementById('community_link')?.value || '' },
         { key: 'community_title',      value: document.getElementById('community_title')?.value || 'CLOSED GROUP' },
