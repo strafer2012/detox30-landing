@@ -8592,10 +8592,17 @@
                 <div>
                     <div class="flex items-center justify-between mb-3">
                         <label class="block text-sm font-medium">Payment Offer Message</label>
-                        <button data-reset-key="payment_offer"
-                                class="text-xs px-3 py-1 bg-slate-800 hover:bg-slate-700 border border-slate-600 rounded-xl text-amber-400 hover:text-amber-300 transition-colors">
-                            Reset to Default
-                        </button>
+                        <div class="flex items-center gap-x-3">
+                            <button data-reset-key="payment_offer"
+                                    class="text-xs px-3 py-1 bg-slate-800 hover:bg-slate-700 border border-slate-600 rounded-xl text-amber-400 hover:text-amber-300 transition-colors">
+                                Reset to Default
+                            </button>
+                            <span id="toggle_label_payment_offer" class="text-xs font-medium text-emerald-400 w-8 text-right">ON</span>
+                            <label class="relative inline-flex items-center cursor-pointer" title="Send this message (on/off)">
+                                <input type="checkbox" id="toggle_payment_offer" checked onchange="togglePaymentReminder('payment_offer', this)" class="sr-only peer">
+                                <div class="w-11 h-6 bg-slate-700 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-blue-500 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-500"></div>
+                            </label>
+                        </div>
                     </div>
                     <textarea id="payment_offer" rows="5"
                               class="form-input textarea w-full bg-slate-950 border border-slate-700 rounded-2xl px-4 py-3 text-sm font-light leading-relaxed"></textarea>
@@ -8626,10 +8633,17 @@
                 <div>
                     <div class="flex items-center justify-between mb-3">
                         <label class="block text-sm font-medium">Payment Day Message (Friendly Reminder)</label>
-                        <button data-reset-key="payment_day_message"
-                                class="text-xs px-3 py-1 bg-slate-800 hover:bg-slate-700 border border-slate-600 rounded-xl text-amber-400 hover:text-amber-300 transition-colors">
-                            Reset to Default
-                        </button>
+                        <div class="flex items-center gap-x-3">
+                            <button data-reset-key="payment_day_message"
+                                    class="text-xs px-3 py-1 bg-slate-800 hover:bg-slate-700 border border-slate-600 rounded-xl text-amber-400 hover:text-amber-300 transition-colors">
+                                Reset to Default
+                            </button>
+                            <span id="toggle_label_payment_day_message" class="text-xs font-medium text-emerald-400 w-8 text-right">ON</span>
+                            <label class="relative inline-flex items-center cursor-pointer" title="Send this message (on/off)">
+                                <input type="checkbox" id="toggle_payment_day_message" checked onchange="togglePaymentReminder('payment_day_message', this)" class="sr-only peer">
+                                <div class="w-11 h-6 bg-slate-700 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-blue-500 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-500"></div>
+                            </label>
+                        </div>
                     </div>
                     <textarea id="payment_day_message" rows="3"
                               class="form-input textarea w-full bg-slate-950 border border-slate-700 rounded-2xl px-4 py-3 text-sm font-light leading-relaxed"></textarea>
@@ -8644,10 +8658,17 @@
                 <div>
                     <div class="flex items-center justify-between mb-3">
                         <label class="block text-sm font-medium">Payment Reminder — Day 2 (promo price, 1 day unpaid)</label>
-                        <button data-reset-key="payment_day_message_mid"
-                                class="text-xs px-3 py-1 bg-slate-800 hover:bg-slate-700 border border-slate-600 rounded-xl text-amber-400 hover:text-amber-300 transition-colors">
-                            Reset to Default
-                        </button>
+                        <div class="flex items-center gap-x-3">
+                            <button data-reset-key="payment_day_message_mid"
+                                    class="text-xs px-3 py-1 bg-slate-800 hover:bg-slate-700 border border-slate-600 rounded-xl text-amber-400 hover:text-amber-300 transition-colors">
+                                Reset to Default
+                            </button>
+                            <span id="toggle_label_payment_day_message_mid" class="text-xs font-medium text-emerald-400 w-8 text-right">ON</span>
+                            <label class="relative inline-flex items-center cursor-pointer" title="Send this message (on/off)">
+                                <input type="checkbox" id="toggle_payment_day_message_mid" checked onchange="togglePaymentReminder('payment_day_message_mid', this)" class="sr-only peer">
+                                <div class="w-11 h-6 bg-slate-700 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-blue-500 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-500"></div>
+                            </label>
+                        </div>
                     </div>
                     <textarea id="payment_day_message_mid" rows="4"
                               class="form-input textarea w-full bg-slate-950 border border-slate-700 rounded-2xl px-4 py-3 text-sm font-light leading-relaxed"></textarea>
@@ -8667,10 +8688,17 @@
                 <div>
                     <div class="flex items-center justify-between mb-3">
                         <label class="block text-sm font-medium">⚠️ Payment Reminder — Final Warning (day 3, last day of promo price)</label>
-                        <button data-reset-key="payment_day_message_final"
-                                class="text-xs px-3 py-1 bg-slate-800 hover:bg-slate-700 border border-slate-600 rounded-xl text-amber-400 hover:text-amber-300 transition-colors">
-                            Reset to Default
-                        </button>
+                        <div class="flex items-center gap-x-3">
+                            <button data-reset-key="payment_day_message_final"
+                                    class="text-xs px-3 py-1 bg-slate-800 hover:bg-slate-700 border border-slate-600 rounded-xl text-amber-400 hover:text-amber-300 transition-colors">
+                                Reset to Default
+                            </button>
+                            <span id="toggle_label_payment_day_message_final" class="text-xs font-medium text-emerald-400 w-8 text-right">ON</span>
+                            <label class="relative inline-flex items-center cursor-pointer" title="Send this message (on/off)">
+                                <input type="checkbox" id="toggle_payment_day_message_final" checked onchange="togglePaymentReminder('payment_day_message_final', this)" class="sr-only peer">
+                                <div class="w-11 h-6 bg-slate-700 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-blue-500 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-500"></div>
+                            </label>
+                        </div>
                     </div>
                     <textarea id="payment_day_message_final" rows="4"
                               class="form-input textarea w-full bg-slate-950 border border-slate-700 rounded-2xl px-4 py-3 text-sm font-light leading-relaxed"></textarea>
@@ -8692,10 +8720,17 @@
                 <div>
                     <div class="flex items-center justify-between mb-3">
                         <label class="block text-sm font-medium">Payment Reminder — Late Stage (day 4+, base price)</label>
-                        <button data-reset-key="payment_day_message_late"
-                                class="text-xs px-3 py-1 bg-slate-800 hover:bg-slate-700 border border-slate-600 rounded-xl text-amber-400 hover:text-amber-300 transition-colors">
-                            Reset to Default
-                        </button>
+                        <div class="flex items-center gap-x-3">
+                            <button data-reset-key="payment_day_message_late"
+                                    class="text-xs px-3 py-1 bg-slate-800 hover:bg-slate-700 border border-slate-600 rounded-xl text-amber-400 hover:text-amber-300 transition-colors">
+                                Reset to Default
+                            </button>
+                            <span id="toggle_label_payment_day_message_late" class="text-xs font-medium text-emerald-400 w-8 text-right">ON</span>
+                            <label class="relative inline-flex items-center cursor-pointer" title="Send this message (on/off)">
+                                <input type="checkbox" id="toggle_payment_day_message_late" checked onchange="togglePaymentReminder('payment_day_message_late', this)" class="sr-only peer">
+                                <div class="w-11 h-6 bg-slate-700 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-blue-500 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-500"></div>
+                            </label>
+                        </div>
                     </div>
                     <textarea id="payment_day_message_late" rows="4"
                               class="form-input textarea w-full bg-slate-950 border border-slate-700 rounded-2xl px-4 py-3 text-sm font-light leading-relaxed"></textarea>
@@ -10609,6 +10644,7 @@ async function enterDashboard(welcomeToast) {
     loadExamSettings();
     loadDayTransitionSettingsFromCache();
     applyOnboardingTogglesFromCache();
+    applyPaymentTogglesFromCache();
 
     if (welcomeToast) {
         showToast('Successfully connected to PocketBase');
@@ -11443,6 +11479,10 @@ function renderDeliverySchedule(records) {
                 showToast(checkbox.checked ? 'Message type enabled' : 'Message type disabled');
                 const rec = deliveryScheduleRecords.find(r => r.id === recordId);
                 if (rec) rec.enabled = checkbox.checked;
+                // Mirror the change onto the switches in the PAYMENT section
+                if (rec && PAYMENT_TOGGLE_KEYS.includes(rec.message_type)) {
+                    setPaymentToggleVisual(rec.message_type, checkbox.checked);
+                }
             } catch (e) {
                 showToast('Failed to update status', true);
                 checkbox.checked = !checkbox.checked;
@@ -15024,6 +15064,84 @@ function loadDayTransitionSettingsFromCache() {
     if (checkbox) {
         const deliveryRecord = (deliveryScheduleRecords || []).find(r => r.message_type === 'day_transition');
         checkbox.checked = deliveryRecord?.enabled ?? true;
+    }
+}
+
+// ============================================
+// PAYMENT REMINDER TOGGLES (PAYMENT section)
+// ============================================
+// One on/off switch per payment message, right next to its text. They write
+// the same delivery_settings.enabled flag as the switches in DELIVERY
+// SCHEDULE, which the bot checks before every send
+// (scheduler/tasks/payment_enforcement.py), so both places always stay in sync.
+const PAYMENT_TOGGLE_KEYS = [
+    'payment_offer',
+    'payment_day_message',
+    'payment_day_message_mid',
+    'payment_day_message_final',
+    'payment_day_message_late'
+];
+const PAYMENT_TOGGLE_DEFAULT_TIME = {
+    payment_offer: { hour: 22, minute: 0 },
+    payment_day_message: { hour: 17, minute: 0 },
+    payment_day_message_mid: { hour: 17, minute: 0 },
+    payment_day_message_final: { hour: 17, minute: 0 },
+    payment_day_message_late: { hour: 17, minute: 0 }
+};
+
+function setPaymentToggleVisual(key, enabled) {
+    const checkbox = document.getElementById(`toggle_${key}`);
+    if (checkbox) checkbox.checked = enabled;
+    const label = document.getElementById(`toggle_label_${key}`);
+    if (label) {
+        label.textContent = enabled ? 'ON' : 'OFF';
+        label.className = `text-xs font-medium w-8 text-right ${enabled ? 'text-emerald-400' : 'text-rose-400'}`;
+    }
+    const textarea = document.getElementById(key);
+    if (textarea) textarea.classList.toggle('opacity-50', !enabled);
+}
+
+function applyPaymentTogglesFromCache() {
+    PAYMENT_TOGGLE_KEYS.forEach(key => {
+        const rec = (deliveryScheduleRecords || []).find(r => r.message_type === key);
+        // No delivery_settings record yet → the bot treats it as enabled
+        setPaymentToggleVisual(key, !rec || rec.enabled !== false);
+    });
+}
+
+async function togglePaymentReminder(key, checkbox) {
+    if (!pb) { checkbox.checked = !checkbox.checked; return showToast('Not connected', true); }
+    const enabled = checkbox.checked;
+    try {
+        let rec = (deliveryScheduleRecords || []).find(r => r.message_type === key);
+        if (!rec) {
+            const existing = await pb.collection('delivery_settings').getFullList({
+                filter: `message_type = "${key}"`,
+                perPage: 1
+            });
+            rec = existing[0];
+        }
+        if (rec) {
+            await pb.collection('delivery_settings').update(rec.id, { enabled: enabled });
+            rec.enabled = enabled;
+        } else {
+            const t = PAYMENT_TOGGLE_DEFAULT_TIME[key] || { hour: 17, minute: 0 };
+            rec = await pb.collection('delivery_settings').create({
+                message_type: key, enabled: enabled, hour: t.hour, minute: t.minute
+            });
+        }
+        if (!deliveryScheduleRecords.includes(rec)) deliveryScheduleRecords.push(rec);
+
+        // Keep the matching DELIVERY SCHEDULE card switch in sync
+        const card = document.querySelector(`#delivery-schedule-grid .setting-card[data-id="${rec.id}"] input[type="checkbox"]`);
+        if (card) card.checked = enabled;
+
+        setPaymentToggleVisual(key, enabled);
+        showToast(`${getMessageTypeLabel(key)}: ${enabled ? 'ENABLED' : 'DISABLED'}`);
+    } catch (e) {
+        console.error(e);
+        showToast('Failed to update toggle', true);
+        checkbox.checked = !enabled;
     }
 }
 
